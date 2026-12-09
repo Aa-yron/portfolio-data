@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Exploration de 109 495 accidents corporels de la route en France (2024–2025) selon la météo, le jour de la semaine et la luminosité. Projet data d'Ayron Ridel.">
+  <meta name="theme-color" content="#0b0e0d">
+  <title>Accidents de la route 2024–2025 | Ayron Ridel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Ayron Ridel, retour au portfolio">
+        <span class="logo-mark" aria-hidden="true">AR</span>
+        <span class="logo-text">Ayron Ridel</span>
+      </a>
+      <nav class="site-nav" aria-label="Navigation de l'analyse">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+          <span class="visually-hidden">Ouvrir le menu</span>
+        </button>
+        <ul id="nav-menu" class="nav-menu">
+          <li><a href="#donnees">Données</a></li>
+          <li><a href="#meteo">Météo</a></li>
+          <li><a href="#semaine">Semaine</a></li>
+          <li><a href="#jour-nuit">Jour / nuit</a></li>
+          <li><a class="nav-cta" href="index.html#projets">← Portfolio</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Introduction -->
+    <section class="page-hero" aria-labelledby="titre">
+      <div class="container">
+        <a class="back-link reveal" href="index.html#projets"><span aria-hidden="true">←</span> Retour aux projets</a>
+        <p class="hero-tag reveal">
+          <span class="status-dot" aria-hidden="true"></span>
+          Projet data · Bachelor Data/IA
+        </p>
+        <h1 id="titre" class="reveal">
+          Accidents de la route
+          <span class="gradient-text">en France, 2024–2025.</span>
+        </h1>
+        <p class="hero-text reveal">
+          Exploration des <strong>109 495 accidents corporels</strong> recensés sur data.gouv.fr,
+          selon trois facteurs de risque : <strong>la météo</strong>, <strong>le jour de la semaine</strong>
+          et <strong>l'écart entre le jour et la nuit</strong>.
+        </p>
+        <p class="scope reveal">
+          <strong>Périmètre</strong>
+          Ces données disent quand les accidents surviennent. Sans le volume de trafic, elles ne permettent
+          pas de calculer un risque par conducteur ou par kilomètre.
+        </p>
+
+        <ul class="stats reveal" aria-label="Le jeu de données en chiffres">
+          <li class="stat"><strong data-count="109495">109 495</strong><span>accidents corporels</span></li>
+          <li class="stat"><strong data-count="731">731</strong><span>jours couverts (2024 et 2025)</span></li>
+          <li class="stat"><strong data-count="150">150</strong><span>accidents par jour en moyenne</span></li>
+          <li class="stat"><strong data-count="3">3</strong><span>facteurs observés</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Les données -->
+    <section id="donnees" class="section section-alt" aria-labelledby="donnees-titre">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker">01 / Les données</p>
+          <h2 id="donnees-titre">D'où viennent les chiffres.</h2>
+          <p class="section-intro">
+            La base nationale des accidents corporels de la circulation. Les fichiers « caractéristiques »
+            2024 et 2025 sont fusionnés en un seul.
+          </p>
+        </header>
+
+        <div class="data-grid">
+          <article class="card reveal">
+            <h3>Sources</h3>
+            <div class="source-list">
+              <a href="https://www.data.gouv.fr/datasets/bases-de-donnees-annuelles-des-accidents-corporels-de-la-circulation-routiere-annees-de-2005-a-2025?resource_id=83f0fb0e-e0ef-47fe-93dd-9aaee851674a&amp;tab=data" target="_blank" rel="noopener">
+                <span>Fichier 2024</span><small>54 402 lignes ↗</small>
+              </a>
+              <a href="https://www.data.gouv.fr/datasets/bases-de-donnees-annuelles-des-accidents-corporels-de-la-circulation-routiere-annees-de-2005-a-2025?resource_id=e5a1c21d-17cb-4ee0-b85f-8e34aba4d309&amp;tab=data" target="_blank" rel="noopener">
+                <span>Fichier 2025</span><small>55 093 lignes ↗</small>
+              </a>
+            </div>
+            <ul class="tag-list tools" aria-label="Outils">
+              <li>Python</li>
+              <li>pandas</li>
+              <li>Jupyter Notebook</li>
+            </ul>
+          </article>
+
+          <article class="card reveal">
+            <h3>Préparation</h3>
+            <ul class="prep-list">
+              <li><strong>1 ligne = 1 accident</strong> : identifiant unique, aucun doublon.</li>
+              <li><strong>Aucune ligne retirée</strong> : seule l'adresse a des trous (4 %), elle n'est pas utilisée.</li>
+              <li><strong>Regroupements</strong> : nuit = codes lum 3, 4, 5 ; pluie = codes atm 2 et 3.</li>
+              <li><strong>Moyennes par jour</strong> : divisées par le nombre exact de lundis, mardis… (104 ou 105).</li>
+            </ul>
+          </article>
+
+          <article class="card reveal">
+            <h3>Colonnes utilisées</h3>
+            <table class="data-table">
+              <tbody>
+                <tr><td><span class="code-inline">jour</span> <span class="code-inline">mois</span> <span class="code-inline">an</span></td><td>Date de l'accident</td></tr>
+                <tr><td><span class="code-inline">hrmn</span></td><td>Heure et minute</td></tr>
+                <tr><td><span class="code-inline">lum</span></td><td>Luminosité : jour, aube ou crépuscule, nuit</td></tr>
+                <tr><td><span class="code-inline">atm</span></td><td>Conditions météo</td></tr>
+              </tbody>
+            </table>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Les 3 facteurs -->
+    <section class="section" aria-label="Les trois facteurs">
+      <div class="container">
+
+        <!-- Facteur 1 : la météo -->
+        <article id="meteo" class="qa" aria-labelledby="f1-titre">
+          <div class="qa-text reveal">
+            <p class="kicker">Facteur 01</p>
+            <h2 id="f1-titre">La météo</h2>
+            <p class="answer">
+              <strong>Constat</strong>
+              78,5 % des accidents ont lieu par temps normal, 13,6 % sous la pluie
+              (11,2 % de pluie légère, 2,4 % de pluie forte).
+            </p>
+            <p class="control">
+              <strong>Ce qui fait varier la part</strong>
+              La saison : 6,5 % en août, 21,3 % en décembre. Et l'année : 15,1 % en 2024, 12,0 % en 2025,
+              pour un nombre d'accidents presque identique. La part suit la pluie réellement tombée.
+            </p>
+            <p class="nuance">
+              <strong>Limite</strong>
+              Sans relevés météo, on ne peut pas comparer au temps passé sous la pluie, donc pas mesurer
+              l'effet réel de la pluie.
+            </p>
+          </div>
+
+          <figure class="chart reveal">
+            <figcaption>Part des accidents sous la pluie, par mois (%)</figcaption>
+            <div class="cols cols-12">
+              <div class="col" tabindex="0" data-tip="Janvier : <strong>20,3 %</strong> des accidents sous la pluie">
+                <span class="col-value">20,3</span><span class="col-bar" data-value="20.3" data-max="25"></span>
+              </div>
+              <div class="col" tabindex="0" data-tip="Février : <strong>20,5 %</strong> des accidents sous la pluie">
+                <span class="col-value">20,5</span><span class="col-bar" data-value="20.5" data-max="25"></span>
+              </div>
+              <div class="col" tabindex="0" data-tip="Mars : <strong>13,2 %</strong> des accidents sous la pluie">
+                <span class="col-value">13,2</span><span class="col-bar" data-value="13.2" data-max="25"></span>
+              </div>
+              <div class="col" tabindex="0" data-tip="Avril : <strong>9,8 %</strong> des accidents sous la pluie">
+                <span class="col-value">9,8</span><span class="col-bar" data-value="9.8" data-max="25"></span>
+              </div>
+              <div class="col" tabindex="0" data-tip="Mai : <strong>11,9 %</strong> des accidents sous la pluie">
+                <span class="col-value">11,9</span><span class="col-bar" data-value="11.9" data-max="25"></span>
+              </div>
+              <div class="col" tabindex="0" data-tip="Juin : <strong>7,2 %</strong> des accidents sous la pluie">
+                <span class="col-value">7,2</span><span class="col-bar" data-value="7.2" data-max="25"></span>
+              </div>
+              <div class="col" tabindex="0" data-tip="Juillet : <strong>7,2 %</strong> des accidents sous la pluie">
+                <span class="col-value">7,2</span><span class="col-bar" data-value="7.2" data-max="25"></span>
+              </div>
+              <div class="col is-key" tabindex="0" data-tip="Août : <strong>6,5 %</strong> des accidents sous la pluie">
+                <span class="col-value">6,5</span><span class="col-bar" data-value="6.5" data-max="25"></span>
+              </div>
+              <div class="col" tabindex="0" data-tip="Septembre : <strong>16,1 %</strong> des accidents sous la pluie">
+                <span class="col-value">16,1</span><span class="col-bar" data-value="16.1" data-max="25"></span>
+              </div>
+              <div class="col" tabindex="0" data-tip="Octobre : <strong>16,0 %</strong> des accidents sous la pluie">
+                <span class="col-value">16,0</span><span class="col-bar" data-value="16.0" data-max="25"></span>
+              </div>
+              <div class="col" tabindex="0" data-tip="Novembre : <strong>16,5 %</strong> des accidents sous la pluie">
+                <span class="col-value">16,5</span><span class="col-bar" data-value="16.5" data-max="25"></span>
+              </div>
+              <div class="col is-key" tabindex="0" data-tip="Décembre : <strong>21,3 %</strong> des accidents sous la pluie">
+                <span class="col-value">21,3</span><span class="col-bar" data-value="21.3" data-max="25"></span>
+              </div>
+            </div>
+            <div class="col-labels cols-12" aria-hidden="true"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span class="is-key">A</span><span>S</span><span>O</span><span>N</span><span class="is-key">D</span></div>
+            <details class="data-details">
+              <summary>Voir le détail par météo</summary>
+              <table class="data-table">
+                <thead><tr><th>Météo (atm)</th><th class="num">Accidents</th><th class="num">Part</th></tr></thead>
+                <tbody>
+                  <tr><td>1 · Normale</td><td class="num">85 953</td><td class="num">78,5 %</td></tr>
+                  <tr><td>2 · Pluie légère</td><td class="num">12 257</td><td class="num">11,2 %</td></tr>
+                  <tr><td>8 · Temps couvert</td><td class="num">4 301</td><td class="num">3,9 %</td></tr>
+                  <tr><td>3 · Pluie forte</td><td class="num">2 607</td><td class="num">2,4 %</td></tr>
+                  <tr><td>7 · Temps éblouissant</td><td class="num">2 062</td><td class="num">1,9 %</td></tr>
+                  <tr><td>5 · Brouillard, fumée</td><td class="num">1 126</td><td class="num">1,0 %</td></tr>
+                  <tr><td>9 · Autre</td><td class="num">572</td><td class="num">0,5 %</td></tr>
+                  <tr><td>4 · Neige, grêle</td><td class="num">341</td><td class="num">0,3 %</td></tr>
+                  <tr><td>6 · Vent fort, tempête</td><td class="num">275</td><td class="num">0,3 %</td></tr>
+                  <tr><td>Non renseigné</td><td class="num">1</td><td class="num">0,0 %</td></tr>
+                </tbody>
+              </table>
+            </details>
+          </figure>
+        </article>
+
+        <!-- Facteur 2 : le jour de la semaine -->
+        <article id="semaine" class="qa" aria-labelledby="f2-titre">
+          <div class="qa-text reveal">
+            <p class="kicker">Facteur 02</p>
+            <h2 id="f2-titre">Le jour de la semaine</h2>
+            <p class="answer">
+              <strong>Constat</strong>
+              154 accidents par jour en semaine en moyenne, 140 le week-end. Le vendredi culmine à 173,
+              le dimanche descend à 128 (+35 %), deux valeurs stables d'une année à l'autre.
+            </p>
+            <p class="control">
+              <strong>Ce qui fait varier la part</strong>
+              L'heure : les trois quarts du surplus du vendredi se forment après 14 h, quand le retour
+              du travail croise les départs en week-end. Les trois journées les plus chargées des deux ans
+              sont des vendredis.
+            </p>
+            <p class="nuance">
+              <strong>Limite</strong>
+              Le trafic varie aussi selon les jours : ces moyennes suivent en partie le volume de circulation.
+            </p>
+          </div>
+
+          <figure class="chart reveal">
+            <figcaption>Nombre moyen d'accidents par jour</figcaption>
+            <div class="cols">
+              <div class="col" tabindex="0" data-tip="Lundi : <strong>141</strong> accidents par jour en moyenne">
+                <span class="col-value">141</span><span class="col-bar" data-value="141.1" data-max="200"></span>
+              </div>
+              <div class="col" tabindex="0" data-tip="Mardi : <strong>149</strong> accidents par jour en moyenne">
+                <span class="col-value">149</span><span class="col-bar" data-value="149.4" data-max="200"></span>
+              </div>
+              <div class="col" tabindex="0" data-tip="Mercredi : <strong>150</strong> accidents par jour en moyenne">
+                <span class="col-value">150</span><span class="col-bar" data-value="150.0" data-max="200"></span>
+              </div>
+              <div class="col" tabindex="0" data-tip="Jeudi : <strong>156</strong> accidents par jour en moyenne">
+                <span class="col-value">156</span><span class="col-bar" data-value="155.8" data-max="200"></span>
+              </div>
+              <div class="col is-key" tabindex="0" data-tip="Vendredi : <strong>173</strong> accidents par jour en moyenne">
+                <span class="col-value">173</span><span class="col-bar" data-value="172.9" data-max="200"></span>
+              </div>
+              <div class="col" tabindex="0" data-tip="Samedi : <strong>151</strong> accidents par jour en moyenne">
+                <span class="col-value">151</span><span class="col-bar" data-value="151.5" data-max="200"></span>
+              </div>
+              <div class="col is-key" tabindex="0" data-tip="Dimanche : <strong>128</strong> accidents par jour en moyenne">
+                <span class="col-value">128</span><span class="col-bar" data-value="128.0" data-max="200"></span>
+              </div>
+            </div>
+            <div class="col-labels" aria-hidden="true">
+              <span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span class="is-key">Ven</span><span>Sam</span><span class="is-key">Dim</span>
+            </div>
+            <details class="data-details">
+              <summary>Voir les données en tableau</summary>
+              <table class="data-table">
+                <thead><tr><th>Jour</th><th class="num">Accidents / jour</th></tr></thead>
+                <tbody>
+                  <tr><td>Lundi</td><td class="num">141,1</td></tr>
+                  <tr><td>Mardi</td><td class="num">149,4</td></tr>
+                  <tr><td>Mercredi</td><td class="num">150,0</td></tr>
+                  <tr><td>Jeudi</td><td class="num">155,8</td></tr>
+                  <tr><td>Vendredi</td><td class="num">172,9</td></tr>
+                  <tr><td>Samedi</td><td class="num">151,5</td></tr>
+                  <tr><td>Dimanche</td><td class="num">128,0</td></tr>
+                </tbody>
+              </table>
+            </details>
+          </figure>
+        </article>
+
+        <!-- Facteur 3 : jour / nuit -->
+        <article id="jour-nuit" class="qa" aria-labelledby="f3-titre">
+          <div class="qa-text reveal">
+            <p class="kicker">Facteur 03</p>
+            <h2 id="f3-titre">Le jour et la nuit</h2>
+            <p class="answer">
+              <strong>Constat</strong>
+              65,5 % des accidents ont lieu en plein jour, 27,9 % de nuit et 6,6 % à l'aube ou au crépuscule,
+              des parts identiques en 2024 et en 2025.
+            </p>
+            <p class="control">
+              <strong>Ce qui fait varier la part</strong>
+              La saison : 15 % de nuit en juin, 49 % en décembre, quand la nuit tombe avant la pointe de 17 h.
+              Le week-end : 36,6 % contre 24,7 % en semaine. Hors agglomération, 83 % des accidents de nuit
+              ont lieu sans éclairage public.
+            </p>
+            <p class="nuance">
+              <strong>Limite</strong>
+              Il faudrait rapporter ces chiffres au trafic de chaque heure pour comparer le jour et la nuit.
+            </p>
+          </div>
+
+          <figure class="chart reveal">
+            <figcaption>Part des accidents de nuit, par mois (%)</figcaption>
+            <div class="cols cols-12">
+              <div class="col" tabindex="0" data-tip="Janvier : <strong>43,5 %</strong> des accidents ont lieu de nuit">
+                <span class="col-value">43,5</span><span class="col-bar" data-value="43.5" data-max="55"></span>
+              </div>
+              <div class="col" tabindex="0" data-tip="Février : <strong>35,8 %</strong> des accidents ont lieu de nuit">
+                <span class="col-value">35,8</span><span class="col-bar" data-value="35.8" data-max="55"></span>
+              </div>
+              <div class="col" tabindex="0" data-tip="Mars : <strong>26,7 %</strong> des accidents ont lieu de nuit">
+                <span class="col-value">26,7</span><span class="col-bar" data-value="26.7" data-max="55"></span>
+              </div>
+              <div class="col" tabindex="0" data-tip="Avril : <strong>19,5 %</strong> des accidents ont lieu de nuit">
+                <span class="col-value">19,5</span><span class="col-bar" data-value="19.5" data-max="55"></span>
+              </div>
+              <div class="col" tabindex="0" data-tip="Mai : <strong>16,7 %</strong> des accidents ont lieu de nuit">
+                <span class="col-value">16,7</span><span class="col-bar" data-value="16.7" data-max="55"></span>
+              </div>
+              <div class="col is-key" tabindex="0" data-tip="Juin : <strong>15,1 %</strong> des accidents ont lieu de nuit">
+                <span class="col-value">15,1</span><span class="col-bar" data-value="15.1" data-max="55"></span>
+              </div>
+              <div class="col" tabindex="0" data-tip="Juillet : <strong>17,1 %</strong> des accidents ont lieu de nuit">
+                <span class="col-value">17,1</span><span class="col-bar" data-value="17.1" data-max="55"></span>
+              </div>
+              <div class="col" tabindex="0" data-tip="Août : <strong>21,7 %</strong> des accidents ont lieu de nuit">
+                <span class="col-value">21,7</span><span class="col-bar" data-value="21.7" data-max="55"></span>
+              </div>
+              <div class="col" tabindex="0" data-tip="Septembre : <strong>21,5 %</strong> des accidents ont lieu de nuit">
+                <span class="col-value">21,5</span><span class="col-bar" data-value="21.5" data-max="55"></span>
+              </div>
+              <div class="col" tabindex="0" data-tip="Octobre : <strong>31,6 %</strong> des accidents ont lieu de nuit">
+                <span class="col-value">31,6</span><span class="col-bar" data-value="31.6" data-max="55"></span>
+              </div>
+              <div class="col" tabindex="0" data-tip="Novembre : <strong>44,3 %</strong> des accidents ont lieu de nuit">
+                <span class="col-value">44,3</span><span class="col-bar" data-value="44.3" data-max="55"></span>
+              </div>
+              <div class="col is-key" tabindex="0" data-tip="Décembre : <strong>48,7 %</strong> des accidents ont lieu de nuit">
+                <span class="col-value">48,7</span><span class="col-bar" data-value="48.7" data-max="55"></span>
+              </div>
+            </div>
+            <div class="col-labels cols-12" aria-hidden="true"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span class="is-key">J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span class="is-key">D</span></div>
+            <details class="data-details">
+              <summary>Voir le détail par luminosité</summary>
+              <table class="data-table">
+                <thead><tr><th>Luminosité (lum)</th><th class="num">Accidents</th><th class="num">Part</th></tr></thead>
+                <tbody>
+                  <tr><td>1 · Plein jour</td><td class="num">71 683</td><td class="num">65,5 %</td></tr>
+                  <tr><td>2 · Aube ou crépuscule</td><td class="num">7 275</td><td class="num">6,6 %</td></tr>
+                  <tr><td>3 · Nuit sans éclairage public</td><td class="num">12 416</td><td class="num">11,3 %</td></tr>
+                  <tr><td>4 · Nuit, éclairage non allumé</td><td class="num">1 299</td><td class="num">1,2 %</td></tr>
+                  <tr><td>5 · Nuit, éclairage allumé</td><td class="num">16 822</td><td class="num">15,4 %</td></tr>
+                </tbody>
+              </table>
+            </details>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <!-- Conclusion -->
+    <section class="section section-alt" aria-labelledby="conclusion-titre">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker">02 / Conclusion</p>
+          <h2 id="conclusion-titre">Ce que j'en retiens.</h2>
+        </header>
+        <div class="takeaways">
+          <article class="card reveal">
+            <h3>Une répartition, pas un risque</h3>
+            <p>Chaque part bouge avec la saison, l'année ou le jour : elle suit d'abord le moment où l'on circule.</p>
+          </article>
+          <article class="card reveal">
+            <h3>Le vendredi après-midi ressort</h3>
+            <p>173 accidents par jour, 35 % de plus que le dimanche, un surplus formé surtout après 14 h.</p>
+          </article>
+          <article class="card reveal">
+            <h3>Prochaine étape</h3>
+            <p>Croiser avec le trafic, les relevés météo et la gravité (fichier « usagers ») pour mesurer un vrai risque.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> Ayron Ridel · Données : data.gouv.fr, licence ouverte</p>
+      <a href="index.html#projets">← Retour au portfolio</a>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
